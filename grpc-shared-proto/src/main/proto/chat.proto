@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package chat;
+
+option java_multiple_files = true;
+option java_package = "chat";
+option java_outer_classname = "ChatProto";
+
+service ChatService {
+  rpc chat(stream ChatMessage) returns (stream ChatMessage);
+}
+
+message ChatMessage {
+  string from = 1;
+  string message = 2;
+}
